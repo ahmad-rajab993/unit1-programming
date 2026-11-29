@@ -1,130 +1,105 @@
-// // inputs
-// let roomType = "double suite";
-// let peopleCount = 1;
-// let isGoldMember = false;
-// let requestedNights=20;
-// let currentMonth="September";
+// let mark1 =70;
+// let mark2 =75;
+// let mark3 = 80;
+// let mark4 =45;
+// let mark5= 80;
 
-// // calculated values
-// let roomCapacity;
-// let message;
-// let guestsCount;
+// let avg = (mark1 + mark2 + mark3 + mark4)/4
 
-// // outputs
-// let reservationValue;
-// let durationDiscount=0;
-// let membershipDiscount=0;
-// let decemberAddition=0;
-// let guestsAddition=0;
+// let marks = [70,75,80,45,80, 80] // array
 
-// if (requestedNights > 30 || requestedNights < 2) {
-//   message = "you can't reserve for more than 30 nights or less than 2 nights";
+// // console.log(marks[3]);
+
+// marks[0]=60;
+
+// console.log(marks[9]);
+
+// let marks =[65,82,47,90];
+
+// console.log(`The second student's mark is ${marks[1]}`);
+// marks[2]=74;
+
+// console.log(marks);
+
+// let marks = [20,25,14];
+
+// let lastItem =marks.length-1
+
+// console.log(marks[lastItem]);
+
+// let marks = [20,25,14];
+
+// marks.push(80);
+
+// console.log(marks);
+// console.log(marks[3])
+
+// let orders = [1042,1048,1051,1062];
+
+// console.log(orders.length);
+// let lastItem = orders[orders.length-1]
+// console.log(lastItem);
+// orders.push(1073);
+// console.log(orders.length);
+// lastItem = orders[orders.length-1]
+// console.log(lastItem);
+
+// let marks =[25,30,40];
+
+// for(let i=0; i<marks.length; i++){
+
+//     console.log(marks[i]);
 // }
 
-// switch (roomType) {
-//   case "Single":
-//     roomCapacity = 1;
-//     pricePerNight = 50;
-//     break;
-//   case "Double":
-//     roomCapacity = 2;
-//     pricePerNight = 80;
-//     break;
-//   case "Suite":
-//     roomCapacity = 4;
-//     pricePerNight = 150;
-//     break;
-//   default:
-//     if(!message)
-//     message = "Invalid room type";
-//     break;
+// let temprtures= [18,21,19,24,22];
+
+// for(let i=0; i<temprtures.length;i++){
+//     console.log(`Day${i+1}: ${temprtures[i]}`);
 // }
 
-// if (!message & peopleCount - roomCapacity > 0) {
-//   guestsCount = peopleCount - roomCapacity;
-// } else {
-//   guestsCount = 0;
+// let sales =[120,80,150,90,60];
+// let total =0;
+// for(let i=0; i<sales.length;i++){
+//     total= total + sales[i];
 // }
 
-// if (!message && guestsCount > 2) {
-//   message = "rejecte due to guests count exceed 2 gusets";
-// }
+// console.log(` total sales is ${total}`);
+// console.log(` Average of sales is ${total/sales.length}`);
 
-// guestsAddition = guestsCount * 20 * requestedNights;
+let names = ["Abdullah", "samer", "mahmoud", "sara"];
 
-// if (!message && currentMonth === "December") {
-//   decemberAddition = pricePerNight * 0.2 * requestedNights;
-// }
+// names.pop();
+// names.pop();
+// names.push("Abdurahman");
+// console.log(names);
 
-// if (!message && requestedNights >= 7) {
-//   durationDiscount = pricePerNight * requestedNights * 0.1;
-// } 
+// names.unshift("Ahmed");
+// console.log(names);
 
-// if (!message && isGoldMember) {
-//   membershipDiscount = requestedNights * pricePerNight * 0.05;
-// }
+// names.shift();
+// console.log(names);
 
-// if(!message){
-//     reservationValue=requestedNights*pricePerNight + decemberAddition + guestsAddition - durationDiscount - membershipDiscount
-// console.log(`reservation value is ${reservationValue}`);
-// if (decemberAddition) console.log(`December addition is ${decemberAddition}`);
-// if(guestsAddition) console.log(`Guests addition is ${guestsAddition}`);
-// if(durationDiscount)console.log(`Duration discount is ${durationDiscount}`);
-// if(membershipDiscount) console.log(`Membership Discount is ${membershipDiscount}`);
-// }else{
-//     console.log(message);
-// }
-
-
-// let num1=5;
-// let num2=8;
-// let numbersDividedBy3=0;
-// let maxNumberDividedBy9;
-// for(let i=num1; i<=num2;i++){
-//     if(i%2 === 0)
-//     console.log(i);
-
-//     if(i%3 === 0){
-//         numbersDividedBy3++
-//     }
-//     if(i%9===0){
-//         maxNumberDividedBy9=i;
+// let stands = [8, 3, 5, 0, 2, 9];
+// let unfilledStandsCount =0;
+// for(let i=0;i<stands.length;i++){
+//     if(stands[i]<5){
+//         console.log(i+1);
+//         unfilledStandsCount++;
 //     }
 // }
+// console.log("count of unfilled stands is " + unfilledStandsCount);
 
+let seats = [1, 1, 1, 1, 1, 1];
 
+let isThereAvailableSeats;
 
-// console.log(`count of numbers divided by 3 is ${numbersDividedBy3}`);
-// if(maxNumberDividedBy9)console.log(`the max number divided by 9 is ${maxNumberDividedBy9}`)
-
-// for(let i=num2; i>=num1;i--){
-//     if(i%9===0){
-//         console.log(`the max number divided by 9 is ${i}`)
-//         break;
-//     }
-// }
-
-
-// let balance=100;
-// let days =0;
-
-// while(balance<500)
-//     {
-//     balance+=20;
-//     days++;
-// }
-
-// console.log(days);
-// console.log(balance);
-
-
-let sumofNumbers=0;
-let i=0;
-
-while(sumofNumbers<4000){
-    i++;
-    sumofNumbers+=i;
-    
+for (let i = 0; i < seats.length; i++) {
+  if (seats[i] === 0) {
+    seats[i] = 1;
+    console.log(i + 1);
+    isThereAvailableSeats = true;
+    break;
+  }
 }
 
-console.log(i);
+if (!isThereAvailableSeats) console.log("there are no available seats");
