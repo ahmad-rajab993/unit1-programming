@@ -1,172 +1,245 @@
-// let mark1 = 60;
-// let mark2 = 80;
-// let mark3 = 70;
-// let mark4 = 90;
-// let mark5 = 85;
+function calculateAverage(marks) {
+  if (!marks) return 0;
 
-// let marks = [60, 80, 70, 90, 85];
+  let total = 0;
 
-//let newCustomer = "Ahmed";
-
-function instructions() {
-  console.log("you can scan the QR code to see menu");
-  console.log("you can ask our waiters about any food");
-  console.log("don't pay price if you don't like the food");
-  console.log("you can request replacment of any dish you don't like");
+  for (let i = 0; i < marks.length; i++) {
+    total += marks[i];
+  }
+  return total / marks.length;
 }
 
-// instructions(); // calling function -- invoke function
-// instructions();
-// instructions();
-// instructions();
-// instructions();
-// instructions();
-// instructions();
+// let ahmedMarks = [90, 60, 50];
 
-// console.log("new customer comes");
+// let ahmedAverage = calculateAverage();
 
-// console.log("End of program");
+// console.log(ahmedAverage);
 
-function sayHello(employeeName) {
-  console.log("Hello " + employeeName);
+function evaluateStudent(marksAverage) {
+  if (marksAverage > 75) {
+    return "Good";
+  } else if (marksAverage >= 60) {
+    return "Pass";
+  } else {
+    return "Fail";
+  }
 }
 
-// sayHello("Ahmed");
-// printLine();
-// sayHello("omar");
-// printLine(); //hoisting
+// let abdullahMarks = [60, 75, 40];
 
-// function printLine() {
+// let abdullahMarksAverage = calculateAverage(abdullahMarks);
+// let abdullahEvalution = evaluateStudent(abdullahMarksAverage); // pipe line
+
+// console.log(abdullahMarksAverage);
+// console.log(abdullahEvalution); // abstraction
+
+// function printStudentResult(stname, stmarks) {
+//   let marksAverage = calculateAverage(stmarks);
+//   let evaluation = evaluateStudent(marksAverage);
+
+//   console.log(`hello ${stname}`);
+//   console.log(`your average is ${marksAverage}`);
+//   console.log(`your evaluation is ${evaluation}`);
+// }
+
+// function printStudentResult(stname, stmarks) {
+//   console.log(`hello ${stname}`);
+//   //   console.log(`your average is ${calculateAverage(stmarks)}`);
 //   console.log(
-//     "--------------------------------------------------------------------------------------------------------------",
+//     `your evaluation is ${evaluateStudent(calculateAverage(stmarks))}`,
 //   );
 // }
 
-// function lateMessage(name) {
-//   console.log("don't be late again " + name);
-// }
+// let student = "Abdullah";
+// let abdullahMarks = [98, 75, 95];
 
-// // console.log("Ahmed said \"speak loader\" ")
-// lateMessage("Abdullah");
+// printStudentResult(student, abdullahMarks);
 
-// let lateStudent = "Ali";
+// let average = 87;
+// let result = average > 60 ? "Pass" : "Fail"; // ternary operator
 
-// lateMessage(lateStudent);
-
-// function celciusToFahrenheit(celcius) {
-//   let fehrenhite = (celcius * 9) / 5 + 32;
-//   return fehrenhite;
-// }
-
-// let tempInFehrenhite = celciusToFahrenheit(40);
-
-// if (tempInFehrenhite > 90) {
-//   console.log("The weather is so hot");
+// if (average > 60) {
+//   result = "pass";
 // } else {
-//   console.log("The weather is ok");
+//   result = "Fail";
 // }
-
-// function getEight() {
-//   return 5 + 3;
-// }
-
-// let newNumber = getEight();
-
-// console.log(newNumber / 2);
-
-function isEven(number) {
-  return number % 2 === 0;
-}
-
-// let number1 = 15;
-
-// let result = isEven(number1);
 
 // console.log(result);
-// console.log(isEven(number1));
 
-// console.log(isEven(29));
-
-// function studentGrade(mark) {}
-
-// console.log(studentGrade(70));
-
-// let mark = 70;
-
-// function gradeEvalution(mark) {
-//   if (mark > 85) {
-//     console.log("Excellent");
-//   } else if (mark >= 70) {
-//     console.log("Good");
-//   } else if (mark >= 60) {
-//     console.log("Pass");
+// function calculateArea(length, width) {
+//   if (width) {
+//     return length * width;
 //   } else {
-//     console.log("fail");
+//     return length * length;
 //   }
 // }
 
-// gradeEvalution(87);
-
-// function isWeekEnd(dayName) {
-//   switch (dayName) {
-//     case "Sunday":
-//     case "Saturday":
-//       return true;
-
-//     case "Monday":
-//     case "Tuseday":
-//     case "Wedensday":
-//     case "Thursday":
-//     case "Friday":
-//       return false;
-
-//     default:
-//       return "Invalide day";
-//   }
+// function sayHello(name = "Guest") {
+//   console.log(`Hello ${name}`);
 // }
 
-// let day = "ahmed";
+// sayHello();
+// sayHello("Ali");
 
-// if (isWeekEnd(day) === true || isWeekEnd === false) {
-//   console.log("you entered a true value");
-// } else {
-//   console.log("try to enter a valid day value");
+// function calculateArea(length, width) {
+
+//   return width ? length * width : length * length;
 // }
 
-// function isWeekend(day) {
-//   return day === "Saturday" || day === "Sunday";
-// }
-
-function studentEvalution(averageOfMarks) {
-  if (averageOfMarks > 85) {
-    return "Excellent";
-  } else if (averageOfMarks >= 70) {
-    return "Good";
-  } else if (averageOfMarks >= 60) {
-    return "Pass";
-  } else {
-    return "fail";
-  }
-}
-
-function calculateAverage(marks) {
-  let sumOfMarks = 0;
-
-  for (let i = 0; i < marks.length; i++) {
-    sumOfMarks += marks[i];
+function calculateArea(length, width) {
+  if (!width) {
+    width = length;
   }
 
-  return sumOfMarks / marks.length;
+  return length * width;
+}
+function calculateArea(length, width = length) {
+  return length * width;
 }
 
-let ahmedmarks = [100, 80, 98, 90, 90];
+// let l1 = 80;
 
-let ahmedAverage = calculateAverage(ahmedmarks);
-let ahmedEvaluation = studentEvalution(ahmedAverage);
+// let area = calculateArea(l1);
+// console.log(area);
 
-console.log(`your average is ${ahmedAverage}`);
-console.log(`your evaluation is ${ahmedEvaluation}`);
+// function calculateTotal(amount, price) {
+//   return amount * price;
+// }
+
+// function addTax(invoiceTotal) {
+//   return invoiceTotal * 1.1;
+// }
+
+// function addDiscount(hasCoubun, invoiceTotal) {
+//   return hasCoubun ? invoiceTotal - 5 : invoiceTotal;
+// } //solid
+
+// function printInvoiceNetvalue(amount, price, hasCoubun) {
+//   let totalBeforeTax = calculateTotal(amount, price);
+//   let totalAfterTax = addTax(totalBeforeTax);
+//   let totalAfterDiscount = addDiscount(hasCoubun, totalAfterTax);
+//   console.log(totalAfterDiscount);
+// }
+// printInvoiceNetvalue(5, 10, false);
 
 function sumTwoNumbers(num1, num2) {
   return num1 + num2;
 }
+const pi = 3.14;
+
+const addNumbers = (num1, num2) => {
+  return num1 + num2;
+};
+
+// console.log(addNumbers(3, 7));
+
+const sumNumbers = (num1, num2) => num1 + num2;
+
+// console.log(sumNumbers(7, 13));
+
+// const printNumber = (num) => console.log(num);
+const printNumber = num => console.log(num);
+
+// printNumber(90);
+
+// const sayHello = ()=> console.log("Hello");
+
+// const sayHello = () => {
+//   console.log("Hello");
+//   console.log("Hello Again");
+// };
+
+// sayHello();
+
+// const calculateApprovedWeight =(weight , x,y,z) => {
+//   let volume = x*y*z/5000;
+  
+//   if(volume>weight){
+//     return volume;
+//   }else{
+//     return weight;
+//   }
+// }
+
+// const calculateApprovedWeight =(weight , x,y,z) => {
+//   let volume = x*y*z/5000;
+//   return volume>weight ? volume : weight;
+// }
+// console.log (calculateApprovedWeight (50,80,80,60))
+
+// const calculateAirVolume = (x,y,z)=> {
+//   return x*y*z/5000;
+// }
+
+// const calculateSeaVolume = (x,y,z)=> {
+//   return x*y*z/6000;
+// }
+
+
+
+// const calculateApprovedWeight =(weight , x,y,z , shippingType) => {
+//   let volume = shippingType ==="Air" ? calculateAirVolume(x,y,z) : calculateSeaVolume(x,y,z);
+//   return volume>weight ? volume : weight;
+// }
+
+// console.log (calculateApprovedWeight (50,80,80,60, "Sea"))
+
+
+// const calculateLandVolume = (x,y,z)=> {
+//   return x*y*z/7000;
+// }
+
+// const calculateAirVolume = (x,y,z)=> {
+//   return x*y*z/5000;
+// }
+
+// const calculateSeaVolume = (x,y,z)=> {
+//   return x*y*z/6000;
+// }
+
+
+// const calculateApprovedWeight =(weight , x,y,z , volumeCalculateFunction) => {
+//   let volume = volumeCalculateFunction(x,y,z);
+//   return volume>weight ? volume : weight;
+// }
+
+
+// // let approvedWeight = calculateApprovedWeight(65,80,80,57,calculateSeaVolume);
+
+// // console.log(approvedWeight);
+
+
+// let approvedWeight = calculateApprovedWeight(40,80,80,57, (x,y,z) =>{ return (x-1)*(y-1)*(z-1)/6000}); //anynomous
+// // let approvedWeight = calculateApprovedWeight(40,80,80,57, (x,y,z) => (x-1)*(y-1)*(z-1)/6000); //call back function
+
+// console.log(approvedWeight);
+
+let marks = [60,76,90];
+
+// marks.push(80)
+
+// console.log(marks);
+
+// for(let i= 0; i<marks.length ; i++){
+//   console.log(marks[i]);
+// }
+
+
+// marks.forEach((mark)=>{console.log(mark)} )
+// marks.forEach( mark => console.log(mark+ 10) );
+
+// marks.forEach( mark =>{
+// console.log(`actual mark ${mark}`)
+// console.log(`the mark after adding 10 mark ${mark+10}`)
+// }  );
+
+// let newMarks = marks.map( mark=> mark*2 );
+
+// console.log(newMarks);
+
+const doubleMark= mark => mark*2;
+
+
+let newMarks = marks.map(doubleMark);
+
+console.log(newMarks);
