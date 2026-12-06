@@ -1,105 +1,172 @@
-// let mark1 =70;
-// let mark2 =75;
-// let mark3 = 80;
-// let mark4 =45;
-// let mark5= 80;
+// let mark1 = 60;
+// let mark2 = 80;
+// let mark3 = 70;
+// let mark4 = 90;
+// let mark5 = 85;
 
-// let avg = (mark1 + mark2 + mark3 + mark4)/4
+// let marks = [60, 80, 70, 90, 85];
 
-// let marks = [70,75,80,45,80, 80] // array
+//let newCustomer = "Ahmed";
 
-// // console.log(marks[3]);
+function instructions() {
+  console.log("you can scan the QR code to see menu");
+  console.log("you can ask our waiters about any food");
+  console.log("don't pay price if you don't like the food");
+  console.log("you can request replacment of any dish you don't like");
+}
 
-// marks[0]=60;
+// instructions(); // calling function -- invoke function
+// instructions();
+// instructions();
+// instructions();
+// instructions();
+// instructions();
+// instructions();
 
-// console.log(marks[9]);
+// console.log("new customer comes");
 
-// let marks =[65,82,47,90];
+// console.log("End of program");
 
-// console.log(`The second student's mark is ${marks[1]}`);
-// marks[2]=74;
+function sayHello(employeeName) {
+  console.log("Hello " + employeeName);
+}
 
-// console.log(marks);
+// sayHello("Ahmed");
+// printLine();
+// sayHello("omar");
+// printLine(); //hoisting
 
-// let marks = [20,25,14];
-
-// let lastItem =marks.length-1
-
-// console.log(marks[lastItem]);
-
-// let marks = [20,25,14];
-
-// marks.push(80);
-
-// console.log(marks);
-// console.log(marks[3])
-
-// let orders = [1042,1048,1051,1062];
-
-// console.log(orders.length);
-// let lastItem = orders[orders.length-1]
-// console.log(lastItem);
-// orders.push(1073);
-// console.log(orders.length);
-// lastItem = orders[orders.length-1]
-// console.log(lastItem);
-
-// let marks =[25,30,40];
-
-// for(let i=0; i<marks.length; i++){
-
-//     console.log(marks[i]);
+// function printLine() {
+//   console.log(
+//     "--------------------------------------------------------------------------------------------------------------",
+//   );
 // }
 
-// let temprtures= [18,21,19,24,22];
-
-// for(let i=0; i<temprtures.length;i++){
-//     console.log(`Day${i+1}: ${temprtures[i]}`);
+// function lateMessage(name) {
+//   console.log("don't be late again " + name);
 // }
 
-// let sales =[120,80,150,90,60];
-// let total =0;
-// for(let i=0; i<sales.length;i++){
-//     total= total + sales[i];
+// // console.log("Ahmed said \"speak loader\" ")
+// lateMessage("Abdullah");
+
+// let lateStudent = "Ali";
+
+// lateMessage(lateStudent);
+
+// function celciusToFahrenheit(celcius) {
+//   let fehrenhite = (celcius * 9) / 5 + 32;
+//   return fehrenhite;
 // }
 
-// console.log(` total sales is ${total}`);
-// console.log(` Average of sales is ${total/sales.length}`);
+// let tempInFehrenhite = celciusToFahrenheit(40);
 
-let names = ["Abdullah", "samer", "mahmoud", "sara"];
-
-// names.pop();
-// names.pop();
-// names.push("Abdurahman");
-// console.log(names);
-
-// names.unshift("Ahmed");
-// console.log(names);
-
-// names.shift();
-// console.log(names);
-
-// let stands = [8, 3, 5, 0, 2, 9];
-// let unfilledStandsCount =0;
-// for(let i=0;i<stands.length;i++){
-//     if(stands[i]<5){
-//         console.log(i+1);
-//         unfilledStandsCount++;
-//     }
+// if (tempInFehrenhite > 90) {
+//   console.log("The weather is so hot");
+// } else {
+//   console.log("The weather is ok");
 // }
-// console.log("count of unfilled stands is " + unfilledStandsCount);
 
-let seats = [1, 1, 1, 1, 1, 1];
+// function getEight() {
+//   return 5 + 3;
+// }
 
-let isThereAvailableSeats;
+// let newNumber = getEight();
 
-for (let i = 0; i < seats.length; i++) {
-  if (seats[i] === 0) {
-    seats[i] = 1;
-    console.log(i + 1);
-    isThereAvailableSeats = true;
-    break;
+// console.log(newNumber / 2);
+
+function isEven(number) {
+  return number % 2 === 0;
+}
+
+// let number1 = 15;
+
+// let result = isEven(number1);
+
+// console.log(result);
+// console.log(isEven(number1));
+
+// console.log(isEven(29));
+
+// function studentGrade(mark) {}
+
+// console.log(studentGrade(70));
+
+// let mark = 70;
+
+// function gradeEvalution(mark) {
+//   if (mark > 85) {
+//     console.log("Excellent");
+//   } else if (mark >= 70) {
+//     console.log("Good");
+//   } else if (mark >= 60) {
+//     console.log("Pass");
+//   } else {
+//     console.log("fail");
+//   }
+// }
+
+// gradeEvalution(87);
+
+// function isWeekEnd(dayName) {
+//   switch (dayName) {
+//     case "Sunday":
+//     case "Saturday":
+//       return true;
+
+//     case "Monday":
+//     case "Tuseday":
+//     case "Wedensday":
+//     case "Thursday":
+//     case "Friday":
+//       return false;
+
+//     default:
+//       return "Invalide day";
+//   }
+// }
+
+// let day = "ahmed";
+
+// if (isWeekEnd(day) === true || isWeekEnd === false) {
+//   console.log("you entered a true value");
+// } else {
+//   console.log("try to enter a valid day value");
+// }
+
+// function isWeekend(day) {
+//   return day === "Saturday" || day === "Sunday";
+// }
+
+function studentEvalution(averageOfMarks) {
+  if (averageOfMarks > 85) {
+    return "Excellent";
+  } else if (averageOfMarks >= 70) {
+    return "Good";
+  } else if (averageOfMarks >= 60) {
+    return "Pass";
+  } else {
+    return "fail";
   }
 }
 
-if (!isThereAvailableSeats) console.log("there are no available seats");
+function calculateAverage(marks) {
+  let sumOfMarks = 0;
+
+  for (let i = 0; i < marks.length; i++) {
+    sumOfMarks += marks[i];
+  }
+
+  return sumOfMarks / marks.length;
+}
+
+let ahmedmarks = [100, 80, 98, 90, 90];
+
+let ahmedAverage = calculateAverage(ahmedmarks);
+let ahmedEvaluation = studentEvalution(ahmedAverage);
+
+console.log(`your average is ${ahmedAverage}`);
+console.log(`your evaluation is ${ahmedEvaluation}`);
+
+function sumTwoNumbers(num1, num2) {
+  return num1 + num2;
+}
