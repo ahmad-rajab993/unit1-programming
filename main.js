@@ -1,245 +1,217 @@
-function calculateAverage(marks) {
-  if (!marks) return 0;
-
-  let total = 0;
-
-  for (let i = 0; i < marks.length; i++) {
-    total += marks[i];
-  }
-  return total / marks.length;
-}
-
-// let ahmedMarks = [90, 60, 50];
-
-// let ahmedAverage = calculateAverage();
-
-// console.log(ahmedAverage);
-
-function evaluateStudent(marksAverage) {
-  if (marksAverage > 75) {
-    return "Good";
-  } else if (marksAverage >= 60) {
-    return "Pass";
-  } else {
-    return "Fail";
-  }
-}
-
-// let abdullahMarks = [60, 75, 40];
-
-// let abdullahMarksAverage = calculateAverage(abdullahMarks);
-// let abdullahEvalution = evaluateStudent(abdullahMarksAverage); // pipe line
-
-// console.log(abdullahMarksAverage);
-// console.log(abdullahEvalution); // abstraction
-
-// function printStudentResult(stname, stmarks) {
-//   let marksAverage = calculateAverage(stmarks);
-//   let evaluation = evaluateStudent(marksAverage);
-
-//   console.log(`hello ${stname}`);
-//   console.log(`your average is ${marksAverage}`);
-//   console.log(`your evaluation is ${evaluation}`);
-// }
-
-// function printStudentResult(stname, stmarks) {
-//   console.log(`hello ${stname}`);
-//   //   console.log(`your average is ${calculateAverage(stmarks)}`);
-//   console.log(
-//     `your evaluation is ${evaluateStudent(calculateAverage(stmarks))}`,
-//   );
-// }
-
-// let student = "Abdullah";
-// let abdullahMarks = [98, 75, 95];
-
-// printStudentResult(student, abdullahMarks);
-
-// let average = 87;
-// let result = average > 60 ? "Pass" : "Fail"; // ternary operator
-
-// if (average > 60) {
-//   result = "pass";
-// } else {
-//   result = "Fail";
-// }
-
-// console.log(result);
-
-// function calculateArea(length, width) {
-//   if (width) {
-//     return length * width;
-//   } else {
-//     return length * length;
-//   }
-// }
-
-// function sayHello(name = "Guest") {
-//   console.log(`Hello ${name}`);
-// }
-
-// sayHello();
-// sayHello("Ali");
-
-// function calculateArea(length, width) {
-
-//   return width ? length * width : length * length;
-// }
-
-function calculateArea(length, width) {
-  if (!width) {
-    width = length;
-  }
-
-  return length * width;
-}
-function calculateArea(length, width = length) {
-  return length * width;
-}
-
-// let l1 = 80;
-
-// let area = calculateArea(l1);
-// console.log(area);
-
-// function calculateTotal(amount, price) {
-//   return amount * price;
-// }
-
-// function addTax(invoiceTotal) {
-//   return invoiceTotal * 1.1;
-// }
-
-// function addDiscount(hasCoubun, invoiceTotal) {
-//   return hasCoubun ? invoiceTotal - 5 : invoiceTotal;
-// } //solid
-
-// function printInvoiceNetvalue(amount, price, hasCoubun) {
-//   let totalBeforeTax = calculateTotal(amount, price);
-//   let totalAfterTax = addTax(totalBeforeTax);
-//   let totalAfterDiscount = addDiscount(hasCoubun, totalAfterTax);
-//   console.log(totalAfterDiscount);
-// }
-// printInvoiceNetvalue(5, 10, false);
-
-function sumTwoNumbers(num1, num2) {
-  return num1 + num2;
-}
-const pi = 3.14;
-
-const addNumbers = (num1, num2) => {
-  return num1 + num2;
-};
-
-// console.log(addNumbers(3, 7));
-
-const sumNumbers = (num1, num2) => num1 + num2;
-
-// console.log(sumNumbers(7, 13));
-
-// const printNumber = (num) => console.log(num);
-const printNumber = num => console.log(num);
-
-// printNumber(90);
-
-// const sayHello = ()=> console.log("Hello");
-
-// const sayHello = () => {
-//   console.log("Hello");
-//   console.log("Hello Again");
-// };
-
-// sayHello();
-
-// const calculateApprovedWeight =(weight , x,y,z) => {
-//   let volume = x*y*z/5000;
-  
-//   if(volume>weight){
+// function calculateApprovedWeight(weight, x, y, z) {
+//   let volume = (x * y * z) / 5000;
+//   if (volume > weight) {
 //     return volume;
-//   }else{
+//   } else {
 //     return weight;
 //   }
 // }
-
-// const calculateApprovedWeight =(weight , x,y,z) => {
-//   let volume = x*y*z/5000;
-//   return volume>weight ? volume : weight;
-// }
-// console.log (calculateApprovedWeight (50,80,80,60))
-
-// const calculateAirVolume = (x,y,z)=> {
-//   return x*y*z/5000;
+// function calculateApprovedWeight(weight, x, y, z, calcuateVolume) {
+//   let volume = calcuateVolume(x, y, z);
+//   return volume > weight ? volume : weight;
 // }
 
-// const calculateSeaVolume = (x,y,z)=> {
-//   return x*y*z/6000;
+// function calculateSeavolume(x, y, z) {
+//   return (x * y * z) / 6000;
 // }
 
-
-
-// const calculateApprovedWeight =(weight , x,y,z , shippingType) => {
-//   let volume = shippingType ==="Air" ? calculateAirVolume(x,y,z) : calculateSeaVolume(x,y,z);
-//   return volume>weight ? volume : weight;
+// function calculateAirvolume(x, y, z) {
+//   return (x * y * z) / 5000;
 // }
 
-// console.log (calculateApprovedWeight (50,80,80,60, "Sea"))
-
-
-// const calculateLandVolume = (x,y,z)=> {
-//   return x*y*z/7000;
+// function calculateLandvolume(x, y, z) {
+//   return (x - 1)(y - 1)(z - 1) / 6000;
 // }
 
-// const calculateAirVolume = (x,y,z)=> {
-//   return x*y*z/5000;
+// let newShipmentWeight = 60;
+
+// let newShipment = calculateApprovedWeight(60, 72, 74, 60, (x, y, z) => {
+//   return (x * y * z) / 5000;
+// });
+// // console.log(newShipment);
+// newShipment = calculateApprovedWeight(
+//   60,
+//   72,
+//   74,
+//   60,
+//   (x, y, z) => (x - 5)(y - 5)(z - 5) / 300,
+// );
+
+// function printinvoiceDetails(productName, quantity, price, calculateDiscount) {
+//   let total = price * quantity;
+//   let discount = calculateDiscount(total);
+//   let netTotal = total - discount;
+//   console.log(`
+//        the product name is ${productName}
+//        the quantity is ${quantity}
+//        the price is ${price}
+//        the net total is ${netTotal}
+//         `);
 // }
 
-// const calculateSeaVolume = (x,y,z)=> {
-//   return x*y*z/6000;
+// printinvoiceDetails("Mouse", 3, 200, () => 5);
+// printinvoiceDetails("Mouse", 3, 200, (total) => total * 0.1);
+// printinvoiceDetails("Mouse", 2, 200, (total) => {
+//   if (total > 500) {
+//     return total * 0.2;
+//   } else {
+//     return 0;
+//   }
+// });
+
+// function printNetSalary( salary, calculateDeduction,absenceDaysCount) {
+  
+//    let deduction = calculateDeduction(salary,absenceDaysCount)
+//     let netSalary =salary- deduction;
+//   console.log(netSalary);
 // }
 
+// // printNetSalary(27000,(salary,absenceDaysCount)=>salary/30*absenceDaysCount,7);
+// // printNetSalary(27000,(salary,absenceDaysCount)=>absenceDaysCount*1000,7);
+// printNetSalary(27000,(salary,absenceDaysCount)=>{
+//   if(absenceDaysCount>3) return 5000;
+//   else if(absenceDaysCount>0) return 2000;
+//   return 0;
+// },-10);
 
-// const calculateApprovedWeight =(weight , x,y,z , volumeCalculateFunction) => {
-//   let volume = volumeCalculateFunction(x,y,z);
-//   return volume>weight ? volume : weight;
-// }
+// let marks = [90,80,60,52,74,83,42];
 
+// let newArray = marks.filter((item)=> item>60)
+// let newArray = marks.filter((item)=> item % 2 ===0)
+// let newArray = marks.filter((item)=> item % 2 !==0)
 
-// // let approvedWeight = calculateApprovedWeight(65,80,80,57,calculateSeaVolume);
+// console.log(newArray);
+// let marks = [90,80,60];
 
-// // console.log(approvedWeight);
-
-
-// let approvedWeight = calculateApprovedWeight(40,80,80,57, (x,y,z) =>{ return (x-1)*(y-1)*(z-1)/6000}); //anynomous
-// // let approvedWeight = calculateApprovedWeight(40,80,80,57, (x,y,z) => (x-1)*(y-1)*(z-1)/6000); //call back function
-
-// console.log(approvedWeight);
-
-let marks = [60,76,90];
-
-// marks.push(80)
-
-// console.log(marks);
-
-// for(let i= 0; i<marks.length ; i++){
+// for(let i=1; i<marks.length; i++){
 //   console.log(marks[i]);
 // }
+// marks.forEach((element)=> console.log(element));
+
+// let doubledArray = marks.map((item)=> item*2)
+// console.log(doubledArray);
+
+let name = "Ali";
+let height = 1.8;
+let weight = 77;
+let marks = [ 90,80,70,52]
+let calculateAverage = (marks)=> {
+  let sumOfMarks =0
+  for(let i =0; i<marks.length;i++){
+    sumOfMarks +=marks[i];
+  }
+  return sumOfMarks/marks.length;
+}
+// let dimensions1 =[77,1.8]
+
+// let name2 = "Mustafa";
+// // let height2 = 1.6;
+// // let weight2 = 67;
+// let dimensions2=[1.6,67]
+
+// let name3 = "sara";
+// let height3 = 1.9;
+// let weight3 = 91;
+
+// function calculateBmi (weight, height){
+//   return weight/ (height*height);
+// }
 
 
-// marks.forEach((mark)=>{console.log(mark)} )
-// marks.forEach( mark => console.log(mark+ 10) );
-
-// marks.forEach( mark =>{
-// console.log(`actual mark ${mark}`)
-// console.log(`the mark after adding 10 mark ${mark+10}`)
-// }  );
-
-// let newMarks = marks.map( mark=> mark*2 );
-
-// console.log(newMarks);
-
-const doubleMark= mark => mark*2;
+// let bmi1 = calculateBmi(weight,height);
+// let bmi2 = calculateBmi(weight3,height2);
 
 
-let newMarks = marks.map(doubleMark);
+// function calculateBmi (dimensions){
+//   return dimensions[0]/ (dimensions[1]*dimensions[1]);
+// }
+// let bmi1 = calculateBmi(dimensions);
 
-console.log(newMarks);
+
+let ali ={
+  name: "Ali alsaleh", // key value pairs
+  weight: 90,
+  height: 1.7,
+  
+}
+
+// console.log(ali["weight"]);
+
+// ali["age"]=20;
+
+// console.log(ali)
+// ali["height"]= null
+
+// delete ali["height"]
+// console.log(ali)
+
+// console.log(ali.height);
+// console.log(ali["height"]);
+
+// ali.email = "Ali@gmail.com";
+
+// delete ali.weight
+// ali.height = 2.1;
+// console.log(ali)
+
+// let s23 ={
+//   brand: "samsung",
+//   model: 2022,
+//   price: 5000
+// }
+
+// s23['price'] = 500;
+// s23.color ="purple";
+// delete s23.model;
+
+// console.log(s23);
+
+
+let s23 ={
+  brand: "samsung",
+  model: 2022,
+  price: 5000
+}
+
+// let requestedInfo = "model";
+
+// console.log(s23.requestedInfo)
+// console.log(s23[requestedInfo])
+
+// function printProperty(propName){
+//   console.log(s23[propName]);
+// }
+
+// let info = "model";
+
+// printProperty(info);
+
+// let samer ={
+//   name: "samer alsaleh", // key value pairs
+//   weight: 90,
+//   height: 1.7,
+
+// }
+
+// console.log(samer.marks[3]);
+
+// samer.marks.push(99);
+// console.log(samer.marks);
+
+let samer2 ={
+  name: "samer alsaleh", // key value pairs
+  weight: 90,
+  height: 1.7,
+  marks: [89,70,40,32],
+  calculateAverage: function (){
+  let sumOfMarks =0
+  for(let i =0; i<this.marks.length;i++){
+    sumOfMarks +=this.marks[i];
+  }
+  return sumOfMarks/this.marks.length;
+}
+}
+
+let samerAverage = samer.calculateAverage();
+
+console.log(samerAverage);
