@@ -1,217 +1,270 @@
-// function calculateApprovedWeight(weight, x, y, z) {
-//   let volume = (x * y * z) / 5000;
-//   if (volume > weight) {
-//     return volume;
-//   } else {
-//     return weight;
-//   }
+// let car ={
+//     model: "toyota",
+//     price: 56000,
+//     seatsCount: 4
 // }
-// function calculateApprovedWeight(weight, x, y, z, calcuateVolume) {
-//   let volume = calcuateVolume(x, y, z);
-//   return volume > weight ? volume : weight;
-// }
+// let info = "seatsCount"
 
-// function calculateSeavolume(x, y, z) {
-//   return (x * y * z) / 6000;
-// }
+// // console.log(car["seatsCount"])
+// // console.log(car[info])
 
-// function calculateAirvolume(x, y, z) {
-//   return (x * y * z) / 5000;
-// }
+// console.log(info)
 
-// function calculateLandvolume(x, y, z) {
-//   return (x - 1)(y - 1)(z - 1) / 6000;
+// console.log(car[info])
+
+
+
+// let student={
+//     name: "ahmed",
+//     age: 30,
+//     program: "Btec L5",
+//     marks: [56,69,73]
 // }
 
-// let newShipmentWeight = 60;
-
-// let newShipment = calculateApprovedWeight(60, 72, 74, 60, (x, y, z) => {
-//   return (x * y * z) / 5000;
-// });
-// // console.log(newShipment);
-// newShipment = calculateApprovedWeight(
-//   60,
-//   72,
-//   74,
-//   60,
-//   (x, y, z) => (x - 5)(y - 5)(z - 5) / 300,
-// );
-
-// function printinvoiceDetails(productName, quantity, price, calculateDiscount) {
-//   let total = price * quantity;
-//   let discount = calculateDiscount(total);
-//   let netTotal = total - discount;
-//   console.log(`
-//        the product name is ${productName}
-//        the quantity is ${quantity}
-//        the price is ${price}
-//        the net total is ${netTotal}
-//         `);
+// function calculateAvg(marks){
+// let sum=0
+// for(let key in student.marks){
+//     sum+=student.marks[key]
+// }
 // }
 
-// printinvoiceDetails("Mouse", 3, 200, () => 5);
-// printinvoiceDetails("Mouse", 3, 200, (total) => total * 0.1);
-// printinvoiceDetails("Mouse", 2, 200, (total) => {
-//   if (total > 500) {
-//     return total * 0.2;
-//   } else {
-//     return 0;
-//   }
-// });
+// let mark =student.marks[0];
+// console.log(mark)
 
-// function printNetSalary( salary, calculateDeduction,absenceDaysCount) {
-  
-//    let deduction = calculateDeduction(salary,absenceDaysCount)
-//     let netSalary =salary- deduction;
-//   console.log(netSalary);
+// let marks = [90,80,70,89,90] // key: value pairs 0 1 2 3 
+
+// for(let k in marks){
+//     console.log(marks[k])
 // }
 
-// // printNetSalary(27000,(salary,absenceDaysCount)=>salary/30*absenceDaysCount,7);
-// // printNetSalary(27000,(salary,absenceDaysCount)=>absenceDaysCount*1000,7);
-// printNetSalary(27000,(salary,absenceDaysCount)=>{
-//   if(absenceDaysCount>3) return 5000;
-//   else if(absenceDaysCount>0) return 2000;
-//   return 0;
-// },-10);
-
-// let marks = [90,80,60,52,74,83,42];
-
-// let newArray = marks.filter((item)=> item>60)
-// let newArray = marks.filter((item)=> item % 2 ===0)
-// let newArray = marks.filter((item)=> item % 2 !==0)
-
-// console.log(newArray);
-// let marks = [90,80,60];
-
-// for(let i=1; i<marks.length; i++){
-//   console.log(marks[i]);
+// let car ={
+//     model: "toyota",
+//     price: 56000,
+//     seatsCount: 4
 // }
-// marks.forEach((element)=> console.log(element));
 
-// let doubledArray = marks.map((item)=> item*2)
-// console.log(doubledArray);
+// // console.log(car)
 
-let name = "Ali";
-let height = 1.8;
-let weight = 77;
-let marks = [ 90,80,70,52]
-let calculateAverage = (marks)=> {
-  let sumOfMarks =0
-  for(let i =0; i<marks.length;i++){
-    sumOfMarks +=marks[i];
-  }
-  return sumOfMarks/marks.length;
-}
-// let dimensions1 =[77,1.8]
+// // for(let key in car){
+// //     console.log(key, " : ",car[key])
+// // }
 
-// let name2 = "Mustafa";
-// // let height2 = 1.6;
-// // let weight2 = 67;
-// let dimensions2=[1.6,67]
+// function calculateAvg(name , ...marks){ // rest parameters
+//     let sum =0;
+//     for( let key in marks){
+//         sum+= marks[key];
+//     }
+//     console.log(name)
+//     console.log(sum/marks.length)
+// }
 
-// let name3 = "sara";
-// let height3 = 1.9;
-// let weight3 = 91;
+// calculateAvg("ahmed",90,80,69,90,56,90,89)
 
-// function calculateBmi (weight, height){
-//   return weight/ (height*height);
+// let marks = [90,78,89,89]
+
+// for(let mark of marks){
+//     console.log(mark);
+// }
+
+// let car ={
+//     model: "toyota",
+//     price: 56000,
+//     seatsCount: 4
 // }
 
 
-// let bmi1 = calculateBmi(weight,height);
-// let bmi2 = calculateBmi(weight3,height2);
-
-
-// function calculateBmi (dimensions){
-//   return dimensions[0]/ (dimensions[1]*dimensions[1]);
+// for(let value of car){
+//     console.log(value)
 // }
-// let bmi1 = calculateBmi(dimensions);
-
-
-let ali ={
-  name: "Ali alsaleh", // key value pairs
-  weight: 90,
-  height: 1.7,
-  
-}
-
-// console.log(ali["weight"]);
-
-// ali["age"]=20;
-
-// console.log(ali)
-// ali["height"]= null
-
-// delete ali["height"]
-// console.log(ali)
-
-// console.log(ali.height);
-// console.log(ali["height"]);
-
-// ali.email = "Ali@gmail.com";
-
-// delete ali.weight
-// ali.height = 2.1;
-// console.log(ali)
-
-// let s23 ={
-//   brand: "samsung",
-//   model: 2022,
-//   price: 5000
+// function calculateAvg (marks){
+//     let sum =0;
+//     for( let key in marks){
+//         sum+= marks[key];
+//     }
+//     return sum/marks.length;
 // }
 
-// s23['price'] = 500;
-// s23.color ="purple";
-// delete s23.model;
-
-// console.log(s23);
-
-
-let s23 ={
-  brand: "samsung",
-  model: 2022,
-  price: 5000
-}
-
-// let requestedInfo = "model";
-
-// console.log(s23.requestedInfo)
-// console.log(s23[requestedInfo])
-
-// function printProperty(propName){
-//   console.log(s23[propName]);
+// let ahmed={
+//     name: "ahmed",
+//     age: 30,
+//     program: "Btec L5",
+//     marks: [56,69,73],
+//     // avg: 0,
+//     // getAvg: function (){
+//     //       let sum =0;
+//     // for( let key in this.marks){
+//     //     sum+= this.marks[key];
+//     // }
+//     //  this.avg =sum/this.marks.length;
+//     // }
+//      getAvg (){
+//           let sum =0;
+//     for( let key in this.marks){
+//         sum+= this.marks[key];
+//     }
+//      return sum/this.marks.length;
+//     }
 // }
 
-// let info = "model";
 
-// printProperty(info);
 
-// let samer ={
-//   name: "samer alsaleh", // key value pairs
-//   weight: 90,
-//   height: 1.7,
 
+// let student2 = {
+//       name: "samer",
+//     age: 22,
+//     program: "Btec L7",
+//     marks: [56,69,77,90,89]
 // }
 
-// console.log(samer.marks[3]);
+// let studentAvg = ahmed.getAvg();
+// console.log(studentAvg);
 
-// samer.marks.push(99);
-// console.log(samer.marks);
+// ahmed.getAvg();
+// // console.log(ahmed.avg);
+// ahmed.marks.push(90);
+// console.log(ahmed.marks)
+// ahmed.getAvg();
+// console.log(ahmed.avg);
 
-let samer2 ={
-  name: "samer alsaleh", // key value pairs
-  weight: 90,
-  height: 1.7,
-  marks: [89,70,40,32],
-  calculateAverage: function (){
-  let sumOfMarks =0
-  for(let i =0; i<this.marks.length;i++){
-    sumOfMarks +=this.marks[i];
-  }
-  return sumOfMarks/this.marks.length;
-}
-}
+// console.log(ahmed.getAvg());
+// ahmed.marks.push(80);
+// console.log(ahmed.getAvg());
 
-let samerAverage = samer.calculateAverage();
 
-console.log(samerAverage);
+//  let student2 = {
+//       name: "samer",
+//     age: 22,
+//     program: "Btec L7",
+//     marks: [56,69,77,90,89],
+//     getAvg (){
+//           let sum =0;
+//     for( let key in this.marks){
+//         sum+= this.marks[key];
+//     }
+//      return sum/this.marks.length;
+//     }
+// }
+
+// for(let key in student2){
+//     if(typeof student2[key] != "function")
+//     console.log(key , student2[key]);
+    
+// }
+
+// let x =90;
+
+// console.log(typeof x);
+
+
+// let ahmed={
+//     name: "ahmed",
+//     age: 30,
+//     program: "Btec L5",
+//     marks: [56,69,73],
+
+//      getAvg (){
+//           let sum =0;
+//     for( let key in this.marks){
+//         sum+= this.marks[key];
+//     }
+//      return sum/this.marks.length;
+//     }
+// }
+
+//  let samer = {
+//       name: "samer",
+//     age: 22,
+//     program: "Btec L7",
+//     marks: [56,69,77,90,89],
+//      getAvg (){
+//           let sum =0;
+//     for( let key in this.marks){
+//         sum+= this.marks[key];
+//     }
+//      return sum/this.marks.length;
+//     }
+// }
+
+// let sara={
+//        name: "sara",
+//     age: 45,
+//     program: "Btec L9",
+//     marks: [90,69,77,90,89],
+//      getAvg (){
+//           let sum =0;
+//     for( let key in this.marks){
+//         sum+= this.marks[key];
+//     }
+//      return sum/this.marks.length;
+//     }
+// }
+
+
+
+// // console.log(ahmed.getAvg == samer.getAvg);
+
+// function Student(name,age,program,marks){ // constructor
+//     this.name =name;
+//     this.age =age;
+//     this.program =program;
+//     this.marks=marks;
+// }
+// Student.prototype.getAvg = function (){
+//           let sum =0;
+//     for( let key in this.marks){
+//         sum+= this.marks[key];
+//     }
+//      return sum/this.marks.length;
+//     }
+
+
+// let abdullah = new Student("abdullah",29,"Btec level 7",[80,60,70]); 
+// let lara = new Student("lara",9,"Btec level 2",[10,9.5,10,9])
+
+// // console.log(abdullah);
+// // console.log(lara);
+// // console.log(lara.getAvg());
+// // console.log(abdullah.getAvg === lara.getAvg);
+// console.log(abdullah)
+// console.log(abdullah.getAvg());
+// console.log(lara.getAvg());
+
+
+class Student{ // introduction to oop
+    constructor(name,age,program,marks){
+        this.name=name;
+        this.age=age;
+        this.program=program;
+        this.marks=marks;
+    }
+     getAvg (){
+          let sum =0;
+    for( let key in this.marks){
+        sum+= this.marks[key];
+    }
+     return sum/this.marks.length;
+    }
+} 
+
+// let ahmed = new Student();
+// ahmed.age =20;
+// ahmed.name= "Ahmed";
+// ahmed.program ="L7";
+// ahmed.marks = [90,98];
+// console.log(ahmed);
+
+let mohammed = new Student("mohammed",44,"L9",[80,82,90]);
+
+// console.log(mohammed);
+// console.log(mohammed.getAvg());
+
+let mustafa = new Student("Mustafa",18,"L3",[87,88,40]);
+mustafa.name = "Mustafa alhadi";
+
+console.log(mustafa.name);
+// console.log(mustafa.getAvg());
+console.log(mohammed.getAvg === mustafa.getAvg);
+
+
+// dom document object model
+
