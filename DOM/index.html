@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM Playground</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer>
+  
+</script>
+
+</head>
+<body>
+<header class="site-header"> 
+  <div>
+    <h1 id="page-title">DOM Playground</h1>
+    <p id="page-subtitle">A page full of elements to practice on</p>
+  </div>
+  <div class="header-actions">
+    <a id="docs-link" href="https://example.com">Documentation</a>
+    <button id="theme-btn" type="button">Toggle theme</button>
+  </div>
+</header>
+
+<main class="grid">
+
+  <section class="panel">
+    <h2>Paragraphs</h2>
+    <div id="news">
+      <p>Morning briefing is ready.</p>
+      <p class="highlight">Weather will be sunny today.</p>
+      <p>The library opens at nine.</p>
+      <p class="urgent">Traffic is heavy on Main Street.</p>
+      <p>Lunch will be served at noon.</p>
+      <p>Server maintenance tonight.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Lists</h2>
+    <p class="label">Fruits</p>
+    <ul id="fruits" class="items">
+      <li>Apple</li>
+      <li>Banana</li>
+      <li>Orange</li>
+      <li>Mango</li>
+      <li>Grape</li>
+    </ul>
+    <p class="label">Steps</p>
+    <ol id="steps">
+      <li>Open the page</li>
+      <li>Select the element</li>
+      <li>Change it</li>
+      <li>Check the result</li>
+    </ol>
+    <p class="label">Menu</p>
+    <ul id="menu">
+      <li><span>Home</span></li>
+      <li>
+        <span>Products</span>
+        <ul>
+          <li>Phones</li>
+          <li>Laptops</li>
+          <li>Tablets</li>
+        </ul>
+      </li>
+      <li><span>Contact</span></li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Shop</h2>
+    <div id="shop" class="cards">
+      <article class="card">
+        <h3>Keyboard</h3>
+        <p class="price">$25</p>
+        <button class="buy" type="button" data-id="1" data-price="25">Add to cart</button>
+      </article>
+      <article class="card">
+        <h3>Mouse</h3>
+        <p class="price">$12</p>
+        <button class="buy" type="button" data-id="2" data-price="12">Add to cart</button>
+      </article>
+      <article class="card">
+        <h3>Monitor</h3>
+        <p class="price">$140</p>
+        <button class="buy" type="button" data-id="3" data-price="140">Add to cart</button>
+      </article>
+    </div>
+    <p id="cart-message" class="muted"></p>
+    <p id="cart-total" class="muted">Total: $0</p>
+  </section>
+
+  <section class="panel">
+    <h2>Students</h2>
+    <table id="students-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Grade</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Lina</td><td>92</td><td>Passed</td></tr>
+        <tr><td>Omar</td><td>58</td><td>Failed</td></tr>
+        <tr><td>Sara</td><td>77</td><td>Passed</td></tr>
+        <tr><td>Adam</td><td>85</td><td>Passed</td></tr>
+        <tr><td>Maya</td><td>49</td><td>Failed</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Sign up form</h2>
+    <form id="signup-form">
+      <input id="fullname" name="fullname" type="text" placeholder="Full name">
+      <input id="email" name="email" type="text" placeholder="Email">
+      <input id="age" name="age" type="number" placeholder="Age">
+      <select id="country" name="country">
+        <option value="">Choose country</option>
+        <option value="tr">Turkey</option>
+        <option value="sy">Syria</option>
+        <option value="jo">Jordan</option>
+      </select>
+      <div class="choices">
+        <label><input type="radio" name="plan" value="free" checked> Free</label>
+        <label><input type="radio" name="plan" value="pro"> Pro</label>
+      </div>
+      <label><input id="subscribe" type="checkbox" name="subscribe"> Subscribe to the newsletter</label>
+      <textarea id="bio" name="bio" placeholder="About you"></textarea>
+      <button type="submit">Sign up</button>
+    </form>
+    <p id="form-message" class="success"></p>
+    <p id="form-error" class="error"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Controls</h2>
+    <p class="label">Counter</p>
+    <div class="row">
+      <button id="counter-btn" type="button">Add one</button>
+      <button id="reset-btn" type="button">Reset</button>
+      <span id="counter-value">0</span>
+    </div>
+    <p class="label">Live input</p>
+    <input id="live-input" type="text" placeholder="Type something">
+    <p id="live-output" class="muted"></p>
+    <p id="live-count" class="muted"></p>
+    <p class="label">Toggles</p>
+    <div class="row">
+      <button id="toggle-secret" type="button">Show or hide</button>
+      <div id="color-box">Off</div>
+    </div>
+    <div id="secret" class="hidden">This is a secret message</div>
+  </section>
+
+  <section class="panel">
+    <h2>Output areas</h2>
+    <p class="label">Output</p>
+    <div id="output" class="output"></div>
+    <p class="label">User list</p>
+    <ul id="user-list" class="items"></ul>
+    <p class="label">Product list</p>
+    <div id="product-list" class="cards"></div>
+    <p class="label">Todo list</p>
+    <ul id="todo-list" class="items"></ul>
+  </section>
+
+</main>
+
+</body>
+</html>
