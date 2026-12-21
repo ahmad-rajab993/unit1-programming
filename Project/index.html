@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stockroom | Inventory</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" type="module" ></script>
+    
+
+    
+  </head>
+  <body>
+    <div class="products">
+        
+    </div>
+    <!-- <div class="bar">
+      <div class="wrap">
+        <strong
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"
+            />
+          </svg>
+          Stockroom</strong
+        ><span>Electronics</span>
+      </div>
+    </div>
+    <main class="wrap">
+      <header>
+        <h1>Inventory</h1>
+        <button id="add" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14 M5 12h14" /></svg
+          >Add product
+        </button>
+      </header>
+      <div class="stats">
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"
+            /></svg
+          ><span>Products</span><b id="count">—</b>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2L2 7l10 5 10-5z M2 12l10 5 10-5 M2 17l10 5 10-5"
+            /></svg
+          ><span>Units in stock</span><b id="units">—</b>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20 M17 7c0-5-10-5-10 0s10 4 10 10-10 5-10 0" /></svg
+          ><span>Stock value</span><b id="value">—</b>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3L2 21h20z M12 10v4 M12 17v.2" /></svg
+          ><span>Out of stock</span><b id="soldOut">—</b>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6" /></svg
+          ><input
+            id="search"
+            aria-label="Search products"
+            type="search"
+            placeholder="Search products…"
+          />
+        </div>
+        <select id="categoryFilter" aria-label="Category filter">
+          <option value="">All categories</option>
+        </select>
+        <select id="stockFilter" aria-label="Stock filter">
+          <option value="">All stock levels</option>
+          <option value="in">In stock (6+)</option>
+          <option value="low">Low stock (1–5)</option>
+          <option value="out">Out of stock</option>
+        </select>
+        <button class="light" id="refresh">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10a8 8 0 1 0-1 7 M20 4v6h-6" /></svg
+          >Refresh
+        </button>
+      </div>
+      <div class="summary">
+        <span id="result"></span
+        ><button class="text" id="clear" hidden>Clear filters</button>
+      </div>
+      <p id="message" role="status"></p>
+      <div class="products" id="products"></div>
+    </main>
+    <dialog id="productDialog" aria-labelledby="formTitle">
+      <form id="productForm">
+        <h2 id="formTitle">New product</h2>
+        <label
+          >Product name
+          <input id="productName" required minlength="2" maxlength="80" />
+        </label>
+        <div class="line">
+          <label
+            >Category
+            <select id="category" required></select>
+          </label>
+          <button type="button" id="newCategory" class="light">
+            Add category
+          </button>
+        </div>
+        <label
+          >Product description
+          <textarea
+            id="description"
+            required
+            minlength="3"
+            maxlength="300"
+          ></textarea>
+        </label>
+        <div class="line">
+          <label
+            >Price (USD)
+            <input
+              id="price"
+              type="number"
+              required
+              min="0.01"
+              max="99999.99"
+              step="0.01"
+            />
+          </label>
+          <label
+            >Quantity
+            <input
+              id="quantity"
+              type="number"
+              required
+              min="0"
+              max="99999"
+              step="1"
+            />
+          </label>
+        </div>
+        <label
+          >Image filename
+          <input id="image" required maxlength="120" placeholder="laptop.jpg" />
+        </label>
+        <div class="actions">
+          <button type="button" class="light" id="cancelProduct">Cancel</button>
+          <button>Save product</button>
+        </div>
+        <p id="productError" role="alert"></p>
+      </form>
+    </dialog>
+    <dialog id="categoryDialog" aria-label="New category">
+      <form id="categoryForm">
+        <h2>New category</h2>
+        <label
+          >Category name
+          <input id="categoryName" required minlength="2" maxlength="60" />
+        </label>
+        <label
+          >Category description
+          <textarea
+            id="categoryDescription"
+            required
+            minlength="3"
+            maxlength="300"
+          ></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" class="light" id="cancelCategory">
+            Back to product
+          </button>
+          <button>Save category</button>
+        </div>
+        <p id="categoryError" role="alert"></p>
+      </form>
+    </dialog>
+    <dialog id="details" aria-label="Product details">
+      <div id="detailCard"></div>
+      <button class="light" id="back">Back to products</button>
+    </dialog>
+    <dialog id="deleteDialog" aria-labelledby="deleteTitle">
+      <h2 id="deleteTitle">Delete product?</h2>
+      <p id="question"></p>
+      <div class="actions">
+        <button class="light" id="keep" autofocus>Cancel</button>
+        <button class="danger" id="remove">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"
+            /></svg
+          >Delete
+        </button>
+      </div>
+      <p id="deleteError" role="alert"></p>
+    </dialog>
+    <template id="cardTemplate">
+      <article class="card">
+        <img alt="" />
+        <div class="meta">
+          <span class="category"></span><span class="stock"></span>
+        </div>
+        <h2></h2>
+        <p class="description"></p>
+        <p class="price"></p>
+        <div class="actions">
+          <button class="view">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"
+              /></svg
+            >View
+          </button>
+          <button class="edit light">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 16L17 3l4 4-13 13-5 1z M14 6l4 4" /></svg
+            >Edit
+          </button>
+          <button class="delete">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"
+              /></svg
+            >Delete
+          </button>
+        </div>
+      </article>
+    </template> -->
+    
+  </body>
+</html>
