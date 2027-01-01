@@ -1,27 +1,13 @@
-// import {products} from "./products.js"
-// console.log("Hello");
-// console.log(products)
-const URL = "https://zkagetwkjzzrzekipjli.supabase.co/rest/v1/"; // we have added /rest/v1
-const KEY = "sb_publishable_XnJuy37vtJG8jxMVIEBmrg_7s-Yv3z5";
-
-const requestOobject = {
-  method: "GET",
-  headers: {
-    apikey: KEY,
-  },
-};
+import { sendRequest } from "./api.js";
+import { IMAGES_PATH } from "./settings.js";
 
 
 async function displayProducts() {
-  const productsResponse = await fetch(URL + "products", requestOobject);
-  const products = await productsResponse.json();
+  const products = await sendRequest("products","GET");
+  const categories = await sendRequest ("categories","GET");
 
-  const categoriesResponse = await fetch(URL + "categories", requestOobject);
-  const categories = await categoriesResponse.json();
-  // console.log(categories)
-
-  const IMAGES_PATH = "./images";
-  let productsDiv = products
+  
+  let content = products
     .map((product) => {
       const category = categories.find((cat) => cat.id === product.category_id);
 
@@ -38,7 +24,7 @@ async function displayProducts() {
         </p>
         <p class="price">${product.price} $</p>
         <div class="actions">
-          <button class="view">View</button>
+          <button class="view" onclick="window.location.href = './product.html?id=${product.id}'">View</button>
           <button class="edit light">Edit</button>
          
           <button  class="delete" data-product-id=${product.id} >Delete</button>
@@ -49,32 +35,28 @@ async function displayProducts() {
 .join("");
    
   let productDiv = document.getElementsByClassName("products")[0];
-  productDiv.innerHTML = productsDiv;
+  productDiv.innerHTML = content;
 }
-displayProducts();
 
-const deleteBtn = document.querySelector(".delete");
+await displayProducts();
 
-async function deleteProduct(event, id) {
-  const response = await fetch(`${URL}products?id=eq.${id}`, {
-    method: "DELETE",
-    headers: {
-      apikey: KEY,
-    },
+
+
+
+
+
+
+const deleteButtons = document.querySelectorAll(".delete");
+
+deleteButtons.forEach((btn) => {
+
+  btn.addEventListener("click", (event) => {
+
+    const ID =event.target.dataset.productId;
+    sendRequest("products","DELETE","",`?id=eq.${ID}`)
+    
+    btn.closest(".card").remove();
   });
-  if (response.ok) {
-    displayProducts();
-  } else {
-    alert("failed to delete the product");
-  }
-  console.log(event.target);
-}
-window.deleteProduct = deleteProduct;
+});
 
-// const deleteButtons = document.querySelectorAll(".delete");
 
-// deleteButtons.forEach((btn) => {
-//   btn.addEventListener("click", (event) => {
-//     console.log(event.currentTarget.dataset.id);
-//   });
-// });
