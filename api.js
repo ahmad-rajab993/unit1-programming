@@ -5,6 +5,8 @@ export async function sendRequest(tableName, method, body = "", params = "") {
       method: method,
       headers: {
         apikey: KEY,
+        "Content-Type": "application/json",
+        Prefer:"return=representation"
       },
       
     };

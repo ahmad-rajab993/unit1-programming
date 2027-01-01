@@ -478,3 +478,9 @@ textarea {
     }
 
 }
+.products-header{
+  display: flex;
+  justify-content: space-between;
+  padding: 5px;
+  margin: 5px;
+}
